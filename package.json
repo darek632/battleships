@@ -2,8 +2,10 @@
   "name": "finishing-up-with-javascript",
   "version": "1.0.0",
   "description": "",
+  "type": "module",
   "main": "main.js",
  "scripts": {
+    "run-board": "node runBoard.js",
     "test": "jest",
     "watch": "jest --watch *.js"
   },

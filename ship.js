@@ -1,10 +1,4 @@
-export function hello() { 
-    console.log("hello you gnat");
 
-    let result = {}
-
-    return result;
-}
 
 export class Ship { 
     constructor(length) { 
@@ -29,7 +23,7 @@ export class Ship {
         }
 
         return types[this.length] || "unknown";
-        
+
         // if(this.length == 5) { 
         //     return "carrier"
         // } else if(this.length == 4) { 
@@ -53,6 +47,8 @@ export class Ship {
      return this.hits >= this.length;
      
     }
+
+    
 
    
 }

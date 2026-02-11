@@ -1,12 +1,6 @@
-import {hello, Ship} from "./ship.js"
+import { Ship} from "./ship.js"
 
-describe("test test", ()=> { 
 
-    test("correct set up", () => {
-        expect(typeof hello()).toBe("object");
-    });
-
-})
 
 describe("ship", ()=> {
 

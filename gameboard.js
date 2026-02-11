@@ -4,6 +4,7 @@ export class Gameboard {
     constructor() {
         this.homeGrid = this.gridBuilder();
         this.awayGrid = this.gridBuilder();
+        this.ships = [];
       
 
     }
@@ -12,21 +13,50 @@ export class Gameboard {
         return Array(10).fill(null).map(()=> Array(10).fill(""));
     }
 
-    placeShip(row,col, length) { 
+    getHomeGrid() { 
+        return this.homeGrid;
+    }
 
-        let newBoat = new Ship(length);
+    getAllShips() { 
+        return this.ships;
+    }
 
-        // // for(i=0; i < this.homeGrid[xCoord].length; i++) { 
-        // //     this.homeGrid[xCoord][i] = i;
-        // // }
-        // // for loop to check if slicer works
+    allShipsPlaced() { 
+        return this.ships.length === 5;
+    }
 
-        // let rowCopy = [...this.homeGrid[xCoord]];
-        // // create a copy array using a spread operator. rather than a reference to same array.
+    displayBoard() {
 
-        // let placeHolder = rowCopy.slice(rowCopy[yCoord], yCoord + length);
+          let out = "  0 1 2 3 4 5 6 7 8 9\n";
 
-        for(let i = col; i < col + length; i++) { 
+  this.homeGrid.forEach((row, i) => {
+    const rowDisplay = row.map(cell => {
+      if (cell === null || cell === '') return '·';
+      if (typeof cell === 'object') 
+        return cell.type[0].toUpperCase();
+    }).join(' ');
+    out += `${i} ${rowDisplay}\n`;
+  });
+
+  // Use stdout instead of console.log to avoid Jest annotations
+  process.stdout.write(out);
+        
+    // console.log("  0 1 2 3 4 5 6 7 8 9");
+    // this.homeGrid.forEach((row, i) => {
+    //     const rowDisplay = row.map(cell => {
+    //         if (cell === null || cell === '') return '·';
+    //         return cell[0].toUpperCase();  // First letter: C, B, D, P
+    //     }).join(' ');
+    //     console.log(`${i} ${rowDisplay}`);
+    // });
+}
+
+    placeShip(row,col, ship) { 
+
+        // let newBoat = new Ship(length);
+
+
+        for(let i = col; i < col + ship.length; i++) { 
             if(i >= 10) { 
                 console.log("out of map placement, try again");
                 return false;
@@ -36,12 +66,17 @@ export class Gameboard {
                 return false;
             }
         }
-
-        for(let i = col; i < col + length; i++) { 
-            this.homeGrid[row][i] = newBoat.type;
+        // if places are free add ship to board tally
+        this.ships.push(ship.type);
+        for(let i = col; i < col + ship.length; i++) { 
+            this.homeGrid[row][i] = ship;
         }
 
-        console.log(this.homeGrid[row])
+        // console.log(this.homeGrid[row])
+
+        return true;
+
+
 
 
         // run a for loop for the chunk of array in specificed row
@@ -51,13 +86,11 @@ export class Gameboard {
         // if no FALSE, then proceed to:
         // using a for loop again place ship in the chunk of array specified
 
-        // return true
-
-        
-
 
         // return this.homeGrid;
     }
+
+    
 
 }
 
