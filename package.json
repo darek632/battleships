@@ -1,0 +1,14 @@
+{
+  "name": "finishing-up-with-javascript",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+ "scripts": {
+    "test": "jest",
+    "watch": "jest --watch *.js"
+  },
+  "author": "",
+  "license": "ISC"
+}
+
+
