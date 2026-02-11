@@ -140,5 +140,6 @@ describe("receive attack", ()=> {
         expect(carrier.isSunk()).toBe(true);
     });
 
+
 });
 

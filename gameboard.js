@@ -4,8 +4,10 @@ export class Gameboard {
     constructor() {
         this.homeGrid = this.gridBuilder();
         this.awayGrid = this.gridBuilder();
+        this.attackedCells = Array(10).fill(null).map(() => Array(10).fill(false));
         this.ships = [];
         this.missedHits =[];
+        this.successfulHits = [];
       
 
     }
@@ -102,20 +104,40 @@ export class Gameboard {
     receiveAttack(row, col) { 
 
         //0 for miss
-        
-        
-        if(typeof this.homeGrid[row][col] == "object") { 
-            this.homeGrid[row][col].hit();
-            return true;
-        } else { 
-            this.homeGrid[row][col] = 0; 
-            this.missedHits.push([row,col]);
-            return false;
+
+        // if(this.missedHits.includes([row,col]) || this.successfulHits.includes([row,col])) { 
+        //     throw new Error('cell already attacked');
+        // }
+        // doesn't throw because of checking by reference not by value.
+
+           if (this.attackedCells[row][col]) {
+            throw new Error('cell already attacked');
         }
+        
+        this.attackedCells[row][col] = true;
+
+        const cell = this.homeGrid[row][col];
+        if (cell) {
+            cell.hit();
+            this.successfulHits.push([row, col]);
+        } else {
+            this.missedHits.push([row, col]);
+        }
+    }
+
+
+        
+        
+        // if(typeof this.homeGrid[row][col] == "object") { 
+        //     this.homeGrid[row][col].hit();
+        //     return true;
+        // } else { 
+        //     this.homeGrid[row][col] = 0; 
+        //     this.missedHits.push([row,col]);
+        //     return false;
+        // }
     }
 
    
     
-
-}
 
