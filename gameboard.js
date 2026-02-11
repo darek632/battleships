@@ -5,6 +5,7 @@ export class Gameboard {
         this.homeGrid = this.gridBuilder();
         this.awayGrid = this.gridBuilder();
         this.ships = [];
+        this.missedHits =[];
       
 
     }
@@ -23,6 +24,21 @@ export class Gameboard {
 
     allShipsPlaced() { 
         return this.ships.length === 5;
+    }
+    populateShips() { 
+
+        let result = [];
+         let carrier = new Ship(5);
+         let battleship = new Ship(4);
+         let destroyer = new Ship(3);
+         let destroyer2 = new Ship(3);
+         let patrol = new Ship(2);
+
+         result.push(carrier,battleship,destroyer,destroyer2,patrol);
+
+         return result;
+
+         
     }
 
     displayBoard() {
@@ -76,20 +92,29 @@ export class Gameboard {
 
         return true;
 
-
-
-
         // run a for loop for the chunk of array in specificed row
         // if any of them are occupied return FALSE
         // this means cannot be placed
 
         // if no FALSE, then proceed to:
         // using a for loop again place ship in the chunk of array specified
+    }
+    receiveAttack(row, col) { 
 
-
-        // return this.homeGrid;
+        //0 for miss
+        
+        
+        if(typeof this.homeGrid[row][col] == "object") { 
+            this.homeGrid[row][col].hit();
+            return true;
+        } else { 
+            this.homeGrid[row][col] = 0; 
+            this.missedHits.push([row,col]);
+            return false;
+        }
     }
 
+   
     
 
 }

@@ -71,7 +71,6 @@ describe("ship placer", ()=> {
         console.log(row5);
     
 
-
         expect(testGrid.getAllShips()).toHaveLength(5);
         expect(testGrid.allShipsPlaced()).toBe(true);
         expect(testGrid.getHomeGrid()[0]).toContain( carrier);
@@ -85,6 +84,61 @@ describe("ship placer", ()=> {
 
     })
    
-    
+
 })
+
+describe("receive attack", ()=> {
+
+
+ let testGrid;
+    let carrier;
+
+    beforeEach(() => {
+        testGrid = new Gameboard();
+        carrier = new Ship(5);
+        testGrid.placeShip(0, 0, carrier);
+    });
+
+    // Test 1: Most basic - does it exist?
+    test("receiveAttack is a function", () => {
+        expect(typeof testGrid.receiveAttack).toBe('function');
+    });
+
+    // Test 2: Hit registers on ship
+    test("hit registers on ship when coordinates match", () => {
+        testGrid.receiveAttack(0, 0);
+        expect(carrier.hits).toBe(1);
+    });
+
+    // Test 3: Miss is recorded
+    test("missed shot is recorded", () => {
+        testGrid.receiveAttack(5, 5);  // Empty cell
+    
+        expect(testGrid.missedHits).toContainEqual([5, 5]);
+    });
+
+    // Test 4: Miss doesn't hit ship
+    test("missed shot doesn't register on ship", () => {
+        testGrid.receiveAttack(5, 5);  // Empty cell
+        expect(carrier.hits).toBe(0);
+    });
+
+    // Test 5: Multiple hits
+    test("multiple hits register correctly", () => {
+        testGrid.receiveAttack(0, 0);
+        testGrid.receiveAttack(0, 1);
+        expect(carrier.hits).toBe(2);
+    });
+
+    // Test 6: Ship sinks after enough hits
+    test("ship sinks after enough hits via receiveAttack", () => {
+        testGrid.receiveAttack(0, 0);
+        testGrid.receiveAttack(0, 1);
+        testGrid.receiveAttack(0, 2);
+        testGrid.receiveAttack(0, 3);
+        testGrid.receiveAttack(0, 4);
+        expect(carrier.isSunk()).toBe(true);
+    });
+
+});
 
