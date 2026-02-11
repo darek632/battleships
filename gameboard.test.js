@@ -25,16 +25,17 @@ describe("ship placer", ()=> {
 
     // })
     test("to check if desired cells are free", ()=> { 
-        
+        testGrid.placeShip(2,4, 5); 
+
+        expect(testGrid.homeGrid[2]).toEqual(["","","","","carrier","carrier","carrier","carrier","carrier",""]);
     })
-    test ("grid to contain ship in desired coords", ()=> { 
-        // let testGrid = new Gameboard();
+    test("ship is not placed when cells are occupied", ()=> { 
+         testGrid.placeShip(2,4, 5); 
+        testGrid.placeShip(2,6, 4);
 
-        testGrid.placeShip(3,4,5);
-
-        expect(testGrid.homeGrid[3]).toEqual([0,1,2,3,4,5,6,7,8,9])
-
+        expect(testGrid.homeGrid[2]).toEqual(["","","","","carrier","carrier","battleship","battleship","battleship","battleship"])
     })
+   
     
 })
 

@@ -12,26 +12,51 @@ export class Gameboard {
         return Array(10).fill(null).map(()=> Array(10).fill(""));
     }
 
-    placeShip(xCoord,yCoord, length) { 
+    placeShip(row,col, length) { 
 
         let newBoat = new Ship(length);
 
-        for(i=0; i < this.homeGrid[xCoord].length; i++) { 
-            this.homeGrid[xCoord][i] = i;
+        // // for(i=0; i < this.homeGrid[xCoord].length; i++) { 
+        // //     this.homeGrid[xCoord][i] = i;
+        // // }
+        // // for loop to check if slicer works
+
+        // let rowCopy = [...this.homeGrid[xCoord]];
+        // // create a copy array using a spread operator. rather than a reference to same array.
+
+        // let placeHolder = rowCopy.slice(rowCopy[yCoord], yCoord + length);
+
+        for(let i = col; i < col + length; i++) { 
+            if(i >= 10) { 
+                console.log("out of map placement, try again");
+                return false;
+            } 
+            if(this.homeGrid[row][i] !== "") { 
+                console.log("cells occupied, try a different placement") 
+                return false;
+            }
         }
-        // for loop to check if slicer works
+
+        for(let i = col; i < col + length; i++) { 
+            this.homeGrid[row][i] = newBoat.type;
+        }
+
+        console.log(this.homeGrid[row])
 
 
-        let rowCopy = [...this.homeGrid[xCoord]];
-        // create a copy array using a spread operator. rather than a reference to same array.
+        // run a for loop for the chunk of array in specificed row
+        // if any of them are occupied return FALSE
+        // this means cannot be placed
 
-        let placeHolder = rowCopy.slice(rowCopy[yCoord], yCoord + length);
+        // if no FALSE, then proceed to:
+        // using a for loop again place ship in the chunk of array specified
 
-        console.log(placeHolder);
+        // return true
 
-        console.log(this.homeGrid);
+        
 
-        return this.homeGrid;
+
+        // return this.homeGrid;
     }
 
 }
