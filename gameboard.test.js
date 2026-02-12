@@ -1,15 +1,15 @@
 import { Gameboard } from "./gameboard.js";
 import { Ship } from "./ship.js";
  
-describe("Gameboard set up", ()=> {
-    test("4 grids",()=> {
-        let testGrid = new Gameboard();
+// describe("Gameboard set up", ()=> {
+//     test("4 grids",()=> {
+//         let testGrid = new Gameboard();
 
-        expect(testGrid.homeGrid.length).toBe(10);
-        expect(testGrid.awayGrid[5]).toEqual(["","","","","","","","","", ""])
-    })
+//         expect(testGrid.homeGrid.length).toBe(10);
+//         expect(testGrid.awayGrid[5]).toEqual(["","","","","","","","","", ""])
+//     })
 
-})
+// })
 
 describe("ship placer", ()=> { 
 

@@ -3,7 +3,7 @@ import {Ship} from "./ship.js"
 export class Gameboard { 
     constructor() {
         this.homeGrid = this.gridBuilder();
-        this.awayGrid = this.gridBuilder();
+        // this.awayGrid = this.gridBuilder();
         this.attackedCells = Array(10).fill(null).map(() => Array(10).fill(false));
         this.ships = [];
         this.missedHits =[];
@@ -86,7 +86,7 @@ export class Gameboard {
             }
         }
         // if places are free add ship to board tally
-        this.ships.push(ship.type);
+        this.ships.push(ship);
         for(let i = col; i < col + ship.length; i++) { 
             this.homeGrid[row][i] = ship;
         }

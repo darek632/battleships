@@ -5,5 +5,4 @@ describe("Player", ()=> {
         let mock = new Player();
         expect(typeof mock).toBe("object");
     })
-    
 })
