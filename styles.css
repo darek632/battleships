@@ -1,6 +1,116 @@
-body { 
-   text-align: center;
-   padding: 2em;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-  
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    gap: 1rem;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+#game-container {
+    display: flex;
+    gap: 4rem;
+}
+
+#home-section,
+#away-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#home-board,
+#away-board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    border: 2px solid #333;
+}
+
+#away-board {
+    cursor: crosshair;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #999;
+    background: #a8d8ea;
+}
+
+
+#away-board .cell:not(.hit):not(.miss):hover {
+    background: #7ec8e3;
+    cursor: crosshair;
+}
+
+/* Ship on home board */
+.cell.ship {
+    background: #6c757d;
+}
+
+/* Hit - red */
+.cell.hit {
+    background: #e74c3c;
+}
+
+/* Miss - white */
+.cell.miss {
+    background: #fff;
+}
+
+/* STATUS */
+#status {
+    font-size: 1rem;
+    color: #333;
+    margin-top: 1rem;
+}
+
+/* GAME OVER */
+#game-over {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+#game-over.visible {
+    display: flex;
+}
+
+#game-over-message {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+#restart-btn,#randomise-btn {
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+}
+
+#restart-btn:hover,#randomise-btn:hover  {
+    background: #555;
 }

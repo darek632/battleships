@@ -1,4 +1,3 @@
-import { init} from "./dom-controller.js";
+import { testInit } from "./dom-controller.js"
 
-
-init();
+testInit();

@@ -13,6 +13,15 @@ export class Gameboard {
 
     }
 
+    resetBoard() {
+    this.homeGrid = this.gridBuilder();
+    this.ships = [];
+    this.attackedCells = Array(10).fill(null).map(() => Array(10).fill(false));
+    this.missedHits = [];
+    this.successfulHits = [];
+    this.sunk = [];
+}
+
     gridBuilder() { 
         return Array(10).fill(null).map(()=> Array(10).fill(""));
     }
@@ -102,6 +111,31 @@ export class Gameboard {
         // if no FALSE, then proceed to:
         // using a for loop again place ship in the chunk of array specified
     }
+
+    placeShipVertical(row,col, ship) { 
+        for(let i = row; i < row + ship.length; i++) {
+            if(i >= 10) { 
+                console.log("out of map placement, try again");
+                return false;
+            } 
+            if(this.homeGrid[i][col] !== "") {
+                console.log("cells occupied, try a different placement") 
+                return false;
+            }
+        }
+        //if places are free add to tally
+
+        this.ships.push(ship);
+
+        //place in columns
+
+        for(let i = row; i < row + ship.length; i++) { 
+        this.homeGrid[i][col] = ship;
+        }
+        return true;
+    }
+
+
     receiveAttack(row, col) { 
 
         // if(this.missedHits.includes([row,col]) || this.successfulHits.includes([row,col])) { 

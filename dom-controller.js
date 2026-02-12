@@ -1,3 +1,5 @@
+
+
 import{Gameboard } from "./gameboard.js"
 import {Player } from "./player.js"
 import {Ship} from "./ship.js"
@@ -57,17 +59,28 @@ const addAttackListeners = (boardElement, callback) => {
 
 // ---- GAME LOOP ----
 
+  let gameOver = false;
+
 const handleHumanAttack = (row, col, human, computer) => {
+  
+    if(gameOver) return; // stop if game is over
+
     try {
         human.attack(computer.homeBoard, row, col);
         
         // Re-render boards
         renderBoard(human.homeBoard, document.getElementById('home-board'));
         renderBoard(computer.homeBoard, document.getElementById('away-board'), true);
+
+        addAttackListeners(
+            document.getElementById('away-board'), 
+            (row, col) => handleHumanAttack(row, col, human, computer)
+        );
         
         // Check game over
         if (computer.homeBoard.allSunk()) {
             displayGameOver('You win!');
+            gameOver = true;
             return;
         }
         
@@ -77,6 +90,7 @@ const handleHumanAttack = (row, col, human, computer) => {
         
         if (human.homeBoard.allSunk()) {
             displayGameOver('Computer wins!');
+
         }
     } catch (error) {
         console.log(error.message);  // Already attacked cell etc
@@ -87,28 +101,59 @@ const displayGameOver = (message) => {
     const gameOver = document.getElementById('game-over');
     gameOver.textContent = message;
     gameOver.style.display = 'block';
+
 };
 
+const randomiseShipSetUp = (fleet, player ) => { 
+    // takes each item in fleet array.
+    // randomises 2 numbers, 
+    // places the ship in that one. 
+
+    fleet.forEach((ship) => { 
+    let row, col;
+    let placed = false;
+
+        while(!placed) { 
+            row = Math.floor(Math.random() * 10);
+            col = Math.floor(Math.random() * 10);
+            const isHorizontal = Math.random() < 0.5;  
+            // true = horizontal
+            // false = vertical
+
+            if (isHorizontal && col + ship.length <= 10) {
+
+                placed = player.homeBoard.placeShip(row, col, ship);
+            } else if (!isHorizontal && row + ship.length <= 10) {
+                placed = player.homeBoard.placeShipVertical(row, col, ship);
+            }
+
+        }
+    })
+}
 
 
-const testPlacement = ()=> { 
+
+const testInit = ()=> { 
    const { human, computer } = createPlayers();
    const humanShips = generateShips();
    const computerShips = generateShips();
 
-   //sample placement of home ships
-    human.homeBoard.placeShip(0,0,humanShips[0]);
-    human.homeBoard.placeShip(4,5,humanShips[1]);
-    human.homeBoard.placeShip(7,7,humanShips[2]);
-    human.homeBoard.placeShip(8,1,humanShips[3]);
-    human.homeBoard.placeShip(9,3,humanShips[4]);
+   randomiseShipSetUp(humanShips,human);
+    randomiseShipSetUp(computerShips, computer);
 
-    //sample placement of computer ships
-    computer.homeBoard.placeShip(0,5,computerShips[0]);
-    computer.homeBoard.placeShip(1,0,computerShips[1]);
-    computer.homeBoard.placeShip(2,2,computerShips[2]);
-    computer.homeBoard.placeShip(3,6,computerShips[3]);
-    computer.homeBoard.placeShip(4,4,computerShips[4]);
+//    //sample placement of home ships
+//     human.homeBoard.placeShip(0,0,humanShips[0]);
+//     human.homeBoard.placeShip(4,5,humanShips[1]);
+//     human.homeBoard.placeShip(7,7,humanShips[2]);
+//     human.homeBoard.placeShip(8,1,humanShips[3]);
+//     human.homeBoard.placeShip(9,3,humanShips[4]);
+
+//     //sample placement of computer ships
+//     computer.homeBoard.placeShip(0,5,computerShips[0]);
+//     computer.homeBoard.placeShip(1,0,computerShips[1]);
+//     computer.homeBoard.placeShip(2,2,computerShips[2]);
+//     computer.homeBoard.placeShip(3,6,computerShips[3]);
+//     computer.homeBoard.placeShip(4,4,computerShips[4]);
 
 
     // Render initial boards
@@ -121,6 +166,27 @@ const testPlacement = ()=> {
         (row, col) => handleHumanAttack(row, col, human, computer)
     );
 
+    document.getElementById('restart-btn').addEventListener('click', () => {
+        gameOver = false;  // Reset flag
+        testInit();
+    });
+
+    document.getElementById('randomise-btn').addEventListener('click', () => {
+        // Clear only human ships (keep computer's setup)
+        human.homeBoard.resetBoard()
+        
+        
+        const humanShips = generateShips();
+        randomiseShipSetUp(humanShips, human);
+        
+        // Re-render only human board
+        renderBoard(human.homeBoard, document.getElementById('home-board'));
+    });
+
 }
 
-export { init, renderBoard, generateShips };
+
+
+
+
+export { testInit, renderBoard, generateShips };
