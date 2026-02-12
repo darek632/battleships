@@ -140,6 +140,70 @@ describe("receive attack", ()=> {
         expect(carrier.isSunk()).toBe(true);
     });
 
+    test("gameBoard knows when a ship has been sunk", ()=> { 
+        // run isSunk after each hit
+        // if true, add it to some sort of tally
+        testGrid.receiveAttack(0, 0);
+        testGrid.receiveAttack(0, 1);
+        testGrid.receiveAttack(0, 2);
+        testGrid.receiveAttack(0, 3);
+        testGrid.receiveAttack(0, 4);
+
+
+
+
+        expect(testGrid.sunk).toContain(carrier);
+        
+
+    })
+    test("gameboard knows when ALL ships have been sunk", ()=> { 
+        // create a function that:
+        // checks if sunk is 5 length.
+        // check if all objects.isSunk are true
+        // return MESSAGE CONFIRMING GAME OVER.
+
+        // sink all ships
+         // create all ships (carrier in beforeEeach)
+         let battleship = new Ship(4);
+         let destroyer = new Ship(3);
+         let destroyer2 = new Ship(3);
+         let patrol = new Ship(2);
+
+        // place all ships
+        testGrid.placeShip(4,5,battleship);
+        testGrid.placeShip(7,7,destroyer);
+        testGrid.placeShip(8,1,destroyer2);
+        testGrid.placeShip(9,3,patrol);
+
+        //carrier
+        testGrid.receiveAttack(0, 0);
+        testGrid.receiveAttack(0, 1);
+        testGrid.receiveAttack(0, 2);
+        testGrid.receiveAttack(0, 3);
+        testGrid.receiveAttack(0, 4);
+        //battleship
+        testGrid.receiveAttack(4, 5);
+        testGrid.receiveAttack(4, 6);
+        testGrid.receiveAttack(4, 7);
+        testGrid.receiveAttack(4, 8);
+        //destroyer
+        testGrid.receiveAttack(7, 7);
+        testGrid.receiveAttack(7, 8);
+        testGrid.receiveAttack(7, 9);
+        //destroyer2
+        testGrid.receiveAttack(8, 1);
+        testGrid.receiveAttack(8, 2);
+        testGrid.receiveAttack(8, 3);
+        //patrol
+        testGrid.receiveAttack(9, 3);
+        testGrid.receiveAttack(9, 4);
+
+        console.log(testGrid.sunk);
+
+
+        expect(testGrid.allSunk()).toEqual(true);
+    })
+
 
 });
 

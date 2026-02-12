@@ -8,6 +8,7 @@ export class Gameboard {
         this.ships = [];
         this.missedHits =[];
         this.successfulHits = [];
+        this.sunk = []
       
 
     }
@@ -103,8 +104,6 @@ export class Gameboard {
     }
     receiveAttack(row, col) { 
 
-        //0 for miss
-
         // if(this.missedHits.includes([row,col]) || this.successfulHits.includes([row,col])) { 
         //     throw new Error('cell already attacked');
         // }
@@ -120,12 +119,33 @@ export class Gameboard {
         if (cell) {
             cell.hit();
             this.successfulHits.push([row, col]);
+            if(cell.isSunk() && !this.sunk.includes(cell)) { 
+                this.sunk.push(cell);
+                if(this.sunk.length === 5) { 
+                    this.allSunk();
+                }
+            }
         } else {
             this.missedHits.push([row, col]);
         }
     }
 
+    allSunk() { 
+        if(this.sunk.length !== 5) { 
+            // still keeping in case gets called on empty array
+             return false;
+        } else { 
+            for(let i = 0; i < this.sunk.length; i++) { 
+                if(!this.sunk[i].isSunk()) { 
+                    return false;
+                }
+            }
+            console.log('ALL SHIPS SUNK, GAME OVAH');
+            return true;
 
+        }
+
+    }
         
         
         // if(typeof this.homeGrid[row][col] == "object") { 
