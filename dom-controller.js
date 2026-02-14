@@ -59,7 +59,7 @@ const addAttackListeners = (boardElement, callback) => {
 
 // ---- GAME LOOP ----
 
-  let gameOver = false;
+let gameOver = false;
 
 const handleHumanAttack = (row, col, human, computer) => {
   
@@ -174,13 +174,25 @@ const testInit = ()=> {
     document.getElementById('randomise-btn').addEventListener('click', () => {
         // Clear only human ships (keep computer's setup)
         human.homeBoard.resetBoard()
+        computer.homeBoard.resetBoard();
         
         
         const humanShips = generateShips();
         randomiseShipSetUp(humanShips, human);
+        const computerShips = generateShips();
+        randomiseShipSetUp(computerShips,computer);
         
         // Re-render only human board
         renderBoard(human.homeBoard, document.getElementById('home-board'));
+
+        // reset enemy board too
+        renderBoard(computer.homeBoard, document.getElementById('away-board'), true);
+
+        addAttackListeners(
+        document.getElementById('away-board'), 
+        (row, col) => handleHumanAttack(row, col, human, computer)
+    );
+
     });
 
 }
